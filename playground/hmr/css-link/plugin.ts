@@ -16,6 +16,14 @@ export function TestCssLinkPlugin(): Plugin {
           {
             tag: 'link',
             attrs: {
+              rel: 'preload',
+              as: 'style',
+              href: '/css-link/styles.css',
+            },
+          },
+          {
+            tag: 'link',
+            attrs: {
               rel: 'stylesheet',
               href: '/css-link/styles.css',
               'data-vite-dev-id': id,

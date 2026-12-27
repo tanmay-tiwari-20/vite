@@ -1546,12 +1546,15 @@ document.querySelector('.created-file').textContent = message`,
     async () => {
       await page.goto(viteTestUrl + '/css-link/index.html')
       await expect.poll(() => getColor('.test-css-link')).toBe('orange')
+      const preload = page.locator('link[rel="preload"][as="style"]')
+      const preloadHref = await preload.getAttribute('href')
 
       // remove color
       editFile('css-link/styles.css', (code) =>
         code.replace('color: orange;', '/* removed */'),
       )
       await expect.poll(() => getColor('.test-css-link')).toBe('black')
+      expect(await preload.getAttribute('href')).toBe(preloadHref)
 
       // add color
       editFile('css-link/styles.css', (code) =>
